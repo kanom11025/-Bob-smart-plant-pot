@@ -168,4 +168,5 @@ app_telegram.add_handler(MessageHandler(filters.TEXT, reply))
 # ===== RUN =====
 if __name__ == "__main__":
     requests.get(f"https://api.telegram.org/bot{BOT_TOKEN}/setWebhook?url={RENDER_URL}/{BOT_TOKEN}")
-    app.run(host="0.0.0.0", port=10000)
+    import os
+app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
